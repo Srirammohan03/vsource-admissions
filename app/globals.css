@@ -1,0 +1,132 @@
+
+
+@keyframes moveBackground {
+	0% { background-position: 0 0; }
+	100% { background-position: -100% 0; }
+}
+.animated-bg {
+	background-image: url('/images/badges/bg test.jpg');
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	opacity: 0.25;
+}
+@media (max-width: 640px) {
+	.animated-bg {
+		background-size: 200% 100%;
+		background-repeat: repeat-x;
+		animation: moveBackground 40s linear infinite;
+	}
+}
+/* TrustSection styles moved from inline to global for hydration safety */
+.scroll-container {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 16px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 4px 4px 12px;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	-webkit-overflow-scrolling: touch;      /* iOS momentum scroll */
+	-ms-overflow-style: none;               /* IE/Edge hides scrollbar */
+	scrollbar-width: none;                  /* Firefox hides scrollbar */
+	touch-action: pan-x;                    /* allow horizontal drag */
+}
+.scroll-container::-webkit-scrollbar { display: none; }
+
+.service-card {
+	position: relative;
+	flex: 0 0 auto;                         /* don't shrink */
+	min-width: 82vw;                         /* card width on mobile */
+	max-width: 82vw;
+	height: 320px;
+	border-radius: 16px;
+	scroll-snap-align: center;              /* snap each card */
+	box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+	transition: transform .3s ease;
+	display: flex;
+	align-items: stretch;
+	justify-content: center;
+}
+.service-card:active { transform: scale(.99); }
+
+.card-overlay {
+	pointer-events: none;                   /* don't block swipe */
+	position: absolute;
+	inset: 0;
+	background: rgba(0,0,0,.65);
+	border-radius: 16px;
+}
+
+.card-content {
+	position: relative;
+	z-index: 1;
+	color: #fff;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	width: 100%;
+}
+
+.icon-wrapper {
+	display: flex; align-items: center; justify-content: center;
+	height: 60px; width: 60px;
+	margin-bottom: 14px;
+}
+.card-title {
+	font-size: 24px;
+	font-weight: 800;
+	margin: 6px 0 8px;
+	color: #0A84FF; /* accent title */
+}
+.card-desc {
+	font-size: 18px;
+	line-height: 1.5;
+	color: #fff;
+}
+
+@media (min-width: 768px) {
+	.scroll-container {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		overflow: visible;
+		gap: 24px;
+	}
+	.service-card {
+		min-width: 0;
+		max-width: 100%;
+		height: 340px;
+	}
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body { @apply bg-brand-surface text-brand-text antialiased; }
+
+.container { @apply max-w-7xl mx-auto px-4; }
+.section { @apply py-14 md:py-20; }
+.h1 { @apply text-3xl md:text-5xl font-bold; }
+.h2 { @apply text-2xl md:text-4xl font-semibold; }
+.h3 { @apply text-xl md:text-2xl font-semibold; }
+.lead { @apply text-lg md:text-xl text-gray-700; }
+.btn { @apply inline-flex items-center justify-center px-5 py-3 font-medium shadow-soft transition hover:scale-[1.02]; border-radius: 5px; }
+.btn-primary { @apply bg-brand-red text-white; }
+.btn-outline { @apply border  text-black bg-white; }
+.card { @apply bg-white rounded-3xl shadow-soft p-6; }
+.badge { @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm border; }
+
+.lightbox-backdrop { @apply fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4; }
+.lightbox-img { @apply max-h-[85vh] w-auto object-contain; }
+
+/* Utility to slightly lift on hover (used on services) */
+.hover-lift { @apply transition-transform duration-300 hover:-translate-y-1; }
